@@ -1,0 +1,6 @@
+version: "3.9"
+
+services:
+  task:
+    build: .
+    container_name: incremental-log-task

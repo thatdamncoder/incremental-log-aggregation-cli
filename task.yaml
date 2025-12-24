@@ -1,0 +1,48 @@
+id: incremental-log-aggregation
+title: Incremental Log Aggregation with Rollups
+
+description: |
+  You are given multiple rotated application log files inside the logs/ directory:
+    - app.log
+    - app.log.1
+    - app.log.2
+
+  Each log line follows the format:
+    YYYY-MM-DDTHH:MM:SSZ <endpoint> <status_code> <latency_ms>
+
+  Your task is to aggregate logs for the date 2025-01-15 and generate
+  a deterministic JSON report named output.json in the project root.
+
+requirements:
+  - Read and merge all log files.
+  - Only include entries from date 2025-01-15.
+  - Sort logs chronologically before processing.
+  - Compute:
+      * total_requests
+      * error counts per HTTP status code (status >= 400)
+      * top 3 endpoints by request count (descending, tie-break lexicographically)
+      * median latency in milliseconds (integer)
+
+output_format:
+  output.json must have the following schema:
+    {
+      "date": "2025-01-15",
+      "total_requests": int,
+      "errors": { "status_code": int },
+      "top_endpoints": [string],
+      "median_latency_ms": int
+    }
+
+constraints:
+  - Do not modify input log files.
+  - Output must be deterministic.
+  - Do not hardcode values.
+  - Script must run without user interaction.
+
+success_criteria:
+  - output.json matches the expected schema and values.
+  - All tests pass.
+
+difficulty: medium
+multi_step: true
+deterministic: true
